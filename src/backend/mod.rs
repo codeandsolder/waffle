@@ -1,12 +1,12 @@
 //! Backend: IR to Wasm.
 
+use crate::Operator;
 use crate::cfg::CFGInfo;
 use crate::entity::EntityRef;
 use crate::ir::{
     ElementSegmentKind, ExportKind, Func, FuncDecl, FunctionBody, ImportKind, Module, Table,
     TableData, Type, Value, ValueDef,
 };
-use crate::Operator;
 use anyhow::Result;
 #[cfg(feature = "parallel")]
 use rayon::prelude::*;
@@ -1670,7 +1670,7 @@ fn const_init(ty: Type, value: Option<u64>) -> wasm_encoder::ConstExpr {
 
 #[cfg(test)]
 mod tests {
-    use super::{segment_layout, SegmentSlot};
+    use super::{SegmentSlot, segment_layout};
 
     #[test]
     fn segment_layout_places_preserved_segments_at_their_index() {

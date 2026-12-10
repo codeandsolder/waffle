@@ -1,9 +1,9 @@
 //! Treeification: placing some values "under" others if only used
 //! once, to generate more AST-like Wasm code.
 
+use crate::Operator;
 use crate::entity::EntityRef;
 use crate::ir::{FunctionBody, Value, ValueDef};
-use crate::Operator;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use std::convert::TryFrom;
 

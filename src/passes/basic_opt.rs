@@ -1,13 +1,13 @@
 //! Basic optimizations: GVN and constant-propagation/folding.
 
+use crate::Operator;
 use crate::cfg::CFGInfo;
-use crate::interp::{const_eval, ConstVal};
+use crate::interp::{ConstVal, const_eval};
 use crate::ir::*;
-use crate::passes::dom_pass::{dom_pass, DomtreePass};
+use crate::passes::dom_pass::{DomtreePass, dom_pass};
 use crate::pool::ListRef;
 use crate::scoped_map::ScopedMap;
-use crate::Operator;
-use smallvec::{smallvec, SmallVec};
+use smallvec::{SmallVec, smallvec};
 
 #[derive(Clone, Debug)]
 pub struct OptOptions {

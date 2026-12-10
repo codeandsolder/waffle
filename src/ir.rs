@@ -1,7 +1,7 @@
 //! Intermediate representation for Wasm.
 
-use crate::declare_entity;
 use crate::FrontendError;
+use crate::declare_entity;
 use std::convert::{TryFrom, TryInto};
 
 /// Types in waffle's IR.

@@ -3,7 +3,7 @@
 use crate::entity::{EntityRef, PerEntity};
 use crate::ir::*;
 use crate::ops::{MemoryArg, Operator};
-use smallvec::{smallvec, SmallVec};
+use smallvec::{SmallVec, smallvec};
 use std::convert::TryFrom;
 
 use rustc_hash::FxHashMap as HashMap;
@@ -356,10 +356,10 @@ impl InterpContext {
 
             match &body.blocks[frame.cur_block].terminator {
                 &Terminator::None => {
-                    return InterpResult::Trap(frame.func, frame.cur_block, u32::MAX)
+                    return InterpResult::Trap(frame.func, frame.cur_block, u32::MAX);
                 }
                 &Terminator::Unreachable => {
-                    return InterpResult::Trap(frame.func, frame.cur_block, u32::MAX)
+                    return InterpResult::Trap(frame.func, frame.cur_block, u32::MAX);
                 }
                 &Terminator::Br { ref target } => {
                     frame.apply_target(body, target);
