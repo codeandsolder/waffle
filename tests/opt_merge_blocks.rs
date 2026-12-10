@@ -1,5 +1,5 @@
-use waffle::{Block, BlockTarget, FunctionBody, Operator, OptOptions, Terminator, Type};
 use Type::I32;
+use waffle::{Block, BlockTarget, FunctionBody, Operator, OptOptions, Terminator, Type};
 
 fn block_target(block: Block) -> BlockTarget {
     BlockTarget {

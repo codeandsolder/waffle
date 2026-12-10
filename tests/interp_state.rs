@@ -1,4 +1,4 @@
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use waffle::entity::EntityRef;
 use waffle::{
     ConstVal, ExportKind, FrontendOptions, Func, InterpContext, InterpMemoryAccessKind, Module,
@@ -186,20 +186,26 @@ fn interpreter_observes_only_in_bounds_accesses_and_preserves_table_kind() -> Re
             .as_slice(),
         [ConstVal::I32(255)]
     );
-    assert!(context
-        .call(&module, load, &[ConstVal::I32(65_536)])
-        .ok()
-        .is_err());
-    assert!(context
-        .call(&module, store, &[ConstVal::I32(u32::MAX)])
-        .ok()
-        .is_err());
+    assert!(
+        context
+            .call(&module, load, &[ConstVal::I32(65_536)])
+            .ok()
+            .is_err()
+    );
+    assert!(
+        context
+            .call(&module, store, &[ConstVal::I32(u32::MAX)])
+            .ok()
+            .is_err()
+    );
     let accesses = context.take_memory_accesses();
     assert_eq!(accesses.len(), 2);
     assert_eq!(accesses[0].kind, InterpMemoryAccessKind::Write);
     assert_eq!(accesses[1].kind, InterpMemoryAccessKind::Read);
-    assert!(accesses
-        .iter()
-        .all(|access| access.addr == 65_535 && access.len == 1));
+    assert!(
+        accesses
+            .iter()
+            .all(|access| access.addr == 65_535 && access.len == 1)
+    );
     Ok(())
 }

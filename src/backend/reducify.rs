@@ -149,7 +149,7 @@
 //! merge-point between different copies of the same subgraph.
 
 use crate::entity::EntityRef;
-use crate::{cfg::CFGInfo, cfg::RPOIndex, entity::PerEntity, Block, FunctionBody, Value, ValueDef};
+use crate::{Block, FunctionBody, Value, ValueDef, cfg::CFGInfo, cfg::RPOIndex, entity::PerEntity};
 use rustc_hash::FxHashSet as HashSet;
 use rustc_hash::{FxHashMap, FxHashSet};
 use smallvec::SmallVec;
@@ -457,7 +457,7 @@ impl<'a> Reducifier<'a> {
 mod test {
     use super::*;
     use crate::{
-        entity::EntityRef, BlockTarget, FuncDecl, Module, Operator, SignatureData, Terminator, Type,
+        BlockTarget, FuncDecl, Module, Operator, SignatureData, Terminator, Type, entity::EntityRef,
     };
 
     #[test]

@@ -4,7 +4,7 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use log::debug;
 use std::path::PathBuf;
-use waffle::{entity::EntityRef, FrontendOptions, Func, Module, OptOptions};
+use waffle::{FrontendOptions, Func, Module, OptOptions, entity::EntityRef};
 
 #[derive(Debug, Parser)]
 #[command(name = "waffle-util", about = "WAFFLE utility.")]

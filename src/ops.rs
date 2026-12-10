@@ -14,7 +14,7 @@
 //! accesses to Wasm locals (these become the SSA dataflow itself) and
 //! control flow (these become `Terminator` instructions).
 
-use crate::{entity::EntityRef, Func, Global, Memory, Signature, Table, Type};
+use crate::{Func, Global, Memory, Signature, Table, Type, entity::EntityRef};
 use std::convert::TryInto;
 pub use wasmparser::{Ieee32, Ieee64};
 

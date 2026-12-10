@@ -5,7 +5,7 @@
 
 use crate::entity::PerEntity;
 use crate::ir::Block;
-use smallvec::{smallvec, SmallVec};
+use smallvec::{SmallVec, smallvec};
 
 pub fn calculate<'a, SuccFn: Fn(Block) -> &'a [Block]>(
     entry: Block,

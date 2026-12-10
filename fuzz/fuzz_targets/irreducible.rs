@@ -8,10 +8,10 @@
 
 #![no_main]
 use arbitrary::Arbitrary;
-use libfuzzer_sys::{fuzz_target, Corpus};
+use libfuzzer_sys::{Corpus, fuzz_target};
 use waffle::{
-    entity::PerEntity, Block, BlockTarget, FuncDecl, FunctionBody, Module, SignatureData,
-    Terminator, Type,
+    Block, BlockTarget, FuncDecl, FunctionBody, Module, SignatureData, Terminator, Type,
+    entity::PerEntity,
 };
 
 #[derive(Clone, Debug, Arbitrary)]

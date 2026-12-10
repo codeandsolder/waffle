@@ -9,7 +9,7 @@ use crate::op_traits::{op_inputs, op_outputs};
 use crate::ops::Operator;
 #[cfg(feature = "dwarf")]
 use addr2line::gimli;
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use log::trace;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::convert::{TryFrom, TryInto};
@@ -214,12 +214,14 @@ fn table_initializer(init: &wasmparser::TableInit) -> Result<Option<Func>> {
         .into_iter()
         .collect::<Result<Vec<wasmparser::Operator>, _>>()?;
     match &operators[..] {
-        [wasmparser::Operator::RefFunc { function_index }, wasmparser::Operator::End] => {
-            Ok(Some(Func::from(*function_index)))
-        }
-        [wasmparser::Operator::RefNull { .. }, wasmparser::Operator::End] => {
-            Ok(Some(Func::invalid()))
-        }
+        [
+            wasmparser::Operator::RefFunc { function_index },
+            wasmparser::Operator::End,
+        ] => Ok(Some(Func::from(*function_index))),
+        [
+            wasmparser::Operator::RefNull { .. },
+            wasmparser::Operator::End,
+        ] => Ok(Some(Func::invalid())),
         _ => bail!(FrontendError::UnsupportedFeature(format!(
             "Unsupported table initializer expression: {:?}",
             operators
@@ -692,8 +694,7 @@ pub(crate) fn parse_body<'a>(
 
     trace!(
         "Parsing function body: locals = {:?} sig = {:?}",
-        ret.locals,
-        module.signatures[my_sig]
+        ret.locals, module.signatures[my_sig]
     );
 
     let mut builder = FunctionBodyBuilder::new(module, my_sig, &mut ret);

@@ -37,7 +37,7 @@ use std::hash::Hash;
 #[derive(Clone, Debug)]
 pub struct ScopedMap<K: Hash + Eq + Clone + Debug, V: Clone + Debug> {
     map: FxHashMap<K, ScopedMapEntry<V>>,
-    r#gen: u32,
+    generation: u32,
     gen_by_level: Vec<u32>,
 }
 
@@ -52,7 +52,7 @@ impl<K: Hash + Eq + Clone + Debug, V: Clone + Debug> std::default::Default for S
 struct ScopedMapEntry<V: Clone + Debug> {
     /// The generation of the level at which this entry was created,
     /// when it was created.
-    r#gen: u32,
+    generation: u32,
     /// The level at which this entry was created.
     level: u32,
     /// The value associated with this key.
@@ -64,15 +64,15 @@ impl<K: Hash + Eq + Clone + Debug, V: Clone + Debug> ScopedMap<K, V> {
     pub fn new() -> ScopedMap<K, V> {
         ScopedMap {
             map: FxHashMap::default(),
-            r#gen: 0,
+            generation: 0,
             gen_by_level: vec![0],
         }
     }
 
     /// Create a new sub-level.
     pub fn push_level(&mut self) {
-        self.r#gen += 1;
-        self.gen_by_level.push(self.r#gen);
+        self.generation += 1;
+        self.gen_by_level.push(self.generation);
     }
 
     /// Pop the current level, removing all mappings created at this
@@ -87,7 +87,7 @@ impl<K: Hash + Eq + Clone + Debug, V: Clone + Debug> ScopedMap<K, V> {
         self.map.insert(
             k,
             ScopedMapEntry {
-                r#gen: *self.gen_by_level.last().unwrap(),
+                generation: *self.gen_by_level.last().unwrap(),
                 level: (self.gen_by_level.len() - 1) as u32,
                 value: v,
             },
@@ -98,7 +98,7 @@ impl<K: Hash + Eq + Clone + Debug, V: Clone + Debug> ScopedMap<K, V> {
     pub fn get(&self, k: &K) -> Option<&V> {
         self.map.get(k).and_then(|entry| {
             let level = entry.level as usize;
-            if level < self.gen_by_level.len() && entry.r#gen == self.gen_by_level[level] {
+            if level < self.gen_by_level.len() && entry.generation == self.gen_by_level[level] {
                 Some(&entry.value)
             } else {
                 None

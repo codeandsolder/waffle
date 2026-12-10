@@ -1,6 +1,6 @@
 use super::{Block, Type, Value};
-use crate::pool::{ListPool, ListRef};
 use crate::Operator;
+use crate::pool::{ListPool, ListRef};
 
 /// A definition of an SSA value.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]

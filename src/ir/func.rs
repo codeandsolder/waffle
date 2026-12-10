@@ -2,6 +2,7 @@ use super::{
     Block, FunctionBodyDisplay, Local, Module, NOPPrintDecorator, PrintDecorator, Signature, Type,
     Value, ValueDef,
 };
+use crate::Operator;
 use crate::backend::WasmFuncBackend;
 use crate::cfg::CFGInfo;
 use crate::entity::{EntityRef, EntityVec, PerEntity};
@@ -9,7 +10,6 @@ use crate::frontend::parse_body;
 use crate::ir::SourceLoc;
 use crate::passes::basic_opt::OptOptions;
 use crate::pool::{ListPool, ListRef};
-use crate::Operator;
 use anyhow::Result;
 use rustc_hash::FxHashMap;
 use rustc_hash::FxHashSet as HashSet;
@@ -743,17 +743,13 @@ impl Terminator {
             Terminator::Return { .. } => {}
             Terminator::Br { target, .. } => f(target),
             Terminator::CondBr {
-                if_true,
-                if_false,
-                ..
+                if_true, if_false, ..
             } => {
                 f(if_true);
                 f(if_false);
             }
             Terminator::Select {
-                targets,
-                default,
-                ..
+                targets, default, ..
             } => {
                 f(default);
                 for target in targets {
@@ -770,17 +766,13 @@ impl Terminator {
             Terminator::Return { .. } => {}
             Terminator::Br { target, .. } => f(target),
             Terminator::CondBr {
-                if_true,
-                if_false,
-                ..
+                if_true, if_false, ..
             } => {
                 f(if_true);
                 f(if_false);
             }
             Terminator::Select {
-                targets,
-                default,
-                ..
+                targets, default, ..
             } => {
                 f(default);
                 for target in targets {
@@ -806,36 +798,16 @@ impl Terminator {
     pub fn update_target<F: FnMut(&mut BlockTarget)>(&mut self, index: usize, mut f: F) {
         match (index, self) {
             (0, Terminator::Br { target, .. }) => f(target),
-            (
-                0,
-                Terminator::CondBr {
-                    if_true, ..
-                },
-            ) => {
+            (0, Terminator::CondBr { if_true, .. }) => {
                 f(if_true);
             }
-            (
-                1,
-                Terminator::CondBr {
-                    if_false, ..
-                },
-            ) => {
+            (1, Terminator::CondBr { if_false, .. }) => {
                 f(if_false);
             }
-            (
-                0,
-                Terminator::Select {
-                    default, ..
-                },
-            ) => {
+            (0, Terminator::Select { default, .. }) => {
                 f(default);
             }
-            (
-                i,
-                Terminator::Select {
-                    targets, ..
-                },
-            ) if i <= targets.len() => {
+            (i, Terminator::Select { targets, .. }) if i <= targets.len() => {
                 f(&mut targets[i - 1]);
             }
             (i, this) => panic!("out of bounds: index {} term {:?}", i, this),

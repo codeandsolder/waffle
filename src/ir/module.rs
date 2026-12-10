@@ -4,7 +4,7 @@ use super::{
 };
 use crate::entity::{EntityRef, EntityVec};
 use crate::ir::{Debug, DebugMap, FunctionBody};
-use crate::{backend, frontend, FrontendError};
+use crate::{FrontendError, backend, frontend};
 use anyhow::Result;
 use std::collections::BTreeMap;
 use std::convert::{TryFrom, TryInto};
