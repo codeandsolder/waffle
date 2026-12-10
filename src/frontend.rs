@@ -1765,13 +1765,13 @@ impl<'a, 'b> FunctionBodyBuilder<'a, 'b> {
                     Some(Frame::Block {
                         start_depth,
                         out,
-                        ref results,
+                        results,
                         ..
                     })
                     | Some(Frame::Loop {
                         start_depth,
                         out,
-                        ref results,
+                        results,
                         ..
                     }) => {
                         // Generate a branch to the out-block with
@@ -1806,8 +1806,8 @@ impl<'a, 'b> FunctionBodyBuilder<'a, 'b> {
                         start_depth,
                         out,
                         el,
-                        ref param_values,
-                        ref results,
+                        param_values,
+                        results,
                         head_reachable,
                         merge_reachable,
                         ..
@@ -1849,7 +1849,7 @@ impl<'a, 'b> FunctionBodyBuilder<'a, 'b> {
                     }
                     Some(Frame::Else {
                         out,
-                        ref results,
+                        results,
                         start_depth,
                         merge_reachable,
                         ..

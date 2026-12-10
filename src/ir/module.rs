@@ -448,7 +448,7 @@ impl<'a> Module<'a> {
 
     /// Return a wrapper that implements Display on this module,
     /// pretty-printing it as textual IR.
-    pub fn display<'b>(&'b self) -> ModuleDisplay<'b, impl PrintDecorator>
+    pub fn display<'b>(&'b self) -> ModuleDisplay<'b, impl PrintDecorator + use<>>
     where
         'b: 'a,
     {

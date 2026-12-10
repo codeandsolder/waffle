@@ -454,7 +454,7 @@ impl FunctionBody {
         &'a self,
         indent: &'a str,
         module: Option<&'a Module>,
-    ) -> FunctionBodyDisplay<'a, impl PrintDecorator> {
+    ) -> FunctionBodyDisplay<'a, impl PrintDecorator + use<>> {
         FunctionBodyDisplay::<NOPPrintDecorator> {
             body: self,
             indent,
@@ -490,7 +490,7 @@ impl FunctionBody {
         &'a self,
         indent: &'a str,
         module: Option<&'a Module>,
-    ) -> FunctionBodyDisplay<'a, impl PrintDecorator> {
+    ) -> FunctionBodyDisplay<'a, impl PrintDecorator + use<>> {
         FunctionBodyDisplay::<NOPPrintDecorator> {
             body: self,
             indent,
@@ -741,18 +741,18 @@ impl Terminator {
     pub fn visit_targets<F: FnMut(&BlockTarget)>(&self, mut f: F) {
         match self {
             Terminator::Return { .. } => {}
-            Terminator::Br { ref target, .. } => f(target),
+            Terminator::Br { target, .. } => f(target),
             Terminator::CondBr {
-                ref if_true,
-                ref if_false,
+                if_true,
+                if_false,
                 ..
             } => {
                 f(if_true);
                 f(if_false);
             }
             Terminator::Select {
-                ref targets,
-                ref default,
+                targets,
+                default,
                 ..
             } => {
                 f(default);
@@ -768,18 +768,18 @@ impl Terminator {
     pub fn update_targets<F: FnMut(&mut BlockTarget)>(&mut self, mut f: F) {
         match self {
             Terminator::Return { .. } => {}
-            Terminator::Br { ref mut target, .. } => f(target),
+            Terminator::Br { target, .. } => f(target),
             Terminator::CondBr {
-                ref mut if_true,
-                ref mut if_false,
+                if_true,
+                if_false,
                 ..
             } => {
                 f(if_true);
                 f(if_false);
             }
             Terminator::Select {
-                ref mut targets,
-                ref mut default,
+                targets,
+                default,
                 ..
             } => {
                 f(default);
@@ -794,22 +794,22 @@ impl Terminator {
 
     pub fn visit_target<R, F: FnMut(&BlockTarget) -> R>(&self, index: usize, mut f: F) -> R {
         match (index, self) {
-            (0, Terminator::Br { ref target, .. }) => f(target),
-            (0, Terminator::CondBr { ref if_true, .. }) => f(if_true),
-            (1, Terminator::CondBr { ref if_false, .. }) => f(if_false),
-            (0, Terminator::Select { ref default, .. }) => f(default),
-            (i, Terminator::Select { ref targets, .. }) if i <= targets.len() => f(&targets[i - 1]),
+            (0, Terminator::Br { target, .. }) => f(target),
+            (0, Terminator::CondBr { if_true, .. }) => f(if_true),
+            (1, Terminator::CondBr { if_false, .. }) => f(if_false),
+            (0, Terminator::Select { default, .. }) => f(default),
+            (i, Terminator::Select { targets, .. }) if i <= targets.len() => f(&targets[i - 1]),
             _ => panic!("out of bounds"),
         }
     }
 
     pub fn update_target<F: FnMut(&mut BlockTarget)>(&mut self, index: usize, mut f: F) {
         match (index, self) {
-            (0, Terminator::Br { ref mut target, .. }) => f(target),
+            (0, Terminator::Br { target, .. }) => f(target),
             (
                 0,
                 Terminator::CondBr {
-                    ref mut if_true, ..
+                    if_true, ..
                 },
             ) => {
                 f(if_true);
@@ -817,7 +817,7 @@ impl Terminator {
             (
                 1,
                 Terminator::CondBr {
-                    ref mut if_false, ..
+                    if_false, ..
                 },
             ) => {
                 f(if_false);
@@ -825,7 +825,7 @@ impl Terminator {
             (
                 0,
                 Terminator::Select {
-                    ref mut default, ..
+                    default, ..
                 },
             ) => {
                 f(default);
@@ -833,7 +833,7 @@ impl Terminator {
             (
                 i,
                 Terminator::Select {
-                    ref mut targets, ..
+                    targets, ..
                 },
             ) if i <= targets.len() => {
                 f(&mut targets[i - 1]);

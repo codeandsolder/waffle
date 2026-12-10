@@ -112,7 +112,7 @@ impl<Idx: EntityRef, T: Clone + Debug> EntityVec<Idx, T> {
     }
 
     /// Get an iterator over the index-space.
-    pub fn iter(&self) -> impl DoubleEndedIterator<Item = Idx> {
+    pub fn iter(&self) -> impl DoubleEndedIterator<Item = Idx> + use<Idx, T> {
         (0..self.0.len()).map(|index| Idx::new(index))
     }
 
